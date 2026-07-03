@@ -1,0 +1,199 @@
+Part A: Brief Questions
+
+
+2. 
+The output i: 30 20 
+
+3. 
+They work identically inside function parameters because arrays always degrade into pointers, but they are not always equivalent in other contexts like memory allocation.
+
+4. 
+char *s creates a read-only string literal pointer that cannot be modified, whereas char s[] creates a modifiable character array in memory.
+
+5. 
+A wild pointer is uninitialized (e.g., int *p;), while a dangling pointer points to memory that has already been deleted or freed (e.g., free(p); but keeping p).
+
+6. 
+realloc() changes the size of previously allocated dynamic memory while keeping your existing data perfectly intact.
+
+7. 
+r is for read-only
+r+ reads and writes from the start
+w+ creates a file for reading and writing
+a+ creates a file to append data at the end.
+
+8.
+fgets() reads an entire line including spaces until a newline character, 
+fscanf() stops reading as soon as it hits any whitespace or space character.
+
+9.
+The output is 9 8
+
+10.
+
+corrected code:
+    int a = 100;
+    int *p = &a;
+
+part- B
+
+1.FUNCTION TO DISPLAY SECOND LARGEST INTEGER IN AN ARRAY
+
+#include <stdio.h>
+void secondLargest(int arr[], int n) {
+    int largest = arr[0];
+    int secondLargest = arr[0];
+    int i;
+for (i = 1; i < n; i++) {
+        if (arr[i] > largest) {
+            secondLargest = largest;
+            largest = arr[i];
+        } else if (arr[i] > secondLargest && arr[i] != largest) {
+            secondLargest = arr[i];
+        }
+    }
+ if (largest == secondLargest)
+        printf("NOT FOUND \n");
+    else
+        printf("Second largest element = %d\n", secondLargest);
+}
+
+int main() {
+    int arr[100], n, i;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter %d integers:\n", n);
+    for (i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    secondLargest(arr, n);
+    return 0;
+}
+
+2. TO REVERSE A STRING USING FUNCTIONS
+
+
+ #include <stdio.h>
+void reverse(char str[]) {
+    int length = 0;
+    while (str[length] != '\0') {
+        length++;
+    }
+    for (int i = length - 1; i >= 0; i--) {
+        printf("%c", str[i]);
+    }
+    printf("\n");
+}
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    scanf("%s", str);
+    reverse(str);
+    return 0;
+}
+}
+
+3. Dynamicaly allocate memory for n integwrs to store value and
+display them in reverse order and releases the allocated memory.
+
+#include <stdio.h>
+#include <stdlib.h>
+int main(void) {
+    int n, i;
+    int *arr;
+    if (scanf("%d", &n) != 1 || n <= 0) return 1;
+    arr = malloc(n * sizeof *arr);
+    if (arr == NULL) return 1;
+    for (i = 0; i < n; ++i) {
+        if (scanf("%d", &arr[i]) != 1) {
+            free(arr);
+            return 1;
+        }
+    }
+    for (i = n - 1; i >= 0; --i) printf("%d ", arr[i]);
+    printf("\n");
+    free(arr);
+    return 0;
+}
+
+4. TO COPY CONTENTS TO ANOTHER FILE
+#include <stdio.h>
+
+int main() {
+    FILE *p = fopen("file1.txt", "w");
+    if (fp == NULL) {
+        printf("File cannot be opened");
+        return 1;
+    }
+    fprintf(p, "HELLO WORLD");
+    fclose(fp);
+    printf(" success");
+    return 0;
+}
+
+
+5.EMPLOYEE DATABASE
+
+#include <stdio.h>
+
+struct Employee {
+    int id;
+    char name[20];
+    float salary;
+};
+
+int main() {
+    struct Employee e;
+    FILE *p;
+    int i, n;
+    fp = fopen("employee.txt", "w");
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for(i = 0; i < n; i++) {
+        printf("Enter ID Name Salary: ");
+        scanf("%d %s %f", &e.id, e.name, &e.salary);
+        fprintf(p, "%d %s %.2f\n", e.id, e.name, e.salary);
+    }
+    fclose(fp);
+    fp = fopen("employee.txt", "r");
+    printf("Employee Records:\n");
+    while(fscanf(fp, "%d %s %f", &e.id, e.name, &e.salary) != EOF) {
+        printf("%d %s %f  \n", e.id, e.name, e.salary);
+    }
+    fclose(p);
+    return 0;
+}
+
+6. TO READ A LOG FILE COUNT LINES AND WORDS
+
+    #include <stdio.h>
+#include <string.h>
+
+int main() {
+    FILE *p;
+    char line[200];
+    int lines = 0;
+    int words = 0;
+    char name[100];
+    printf("Enter file name: ");
+    scanf("%s", name);
+    fp = fopen(name, "r");
+    if (p == NULL) {
+        printf("File not found.\n");
+        return 1;
+    }
+    while (fgets(line, sizeof(line), p) != NULL) {
+        lines++;
+        if (strlen(line) > 1) {
+            words++;
+        }
+    }
+    fclose(p);
+    printf("Lines = %d\n", lines);
+    printf("Words = %d\n", words);
+    return 0;
+}
+
